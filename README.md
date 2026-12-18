@@ -1,16 +1,18 @@
-# games_vebixautomation
+# Shreyas games
 
-Free, kid-friendly browser games for **games.vebixautomation.com**.
+Free, kid-friendly browser games, live at
+**https://pranavadlinge.github.io/shreyas-games/**.
 
-Everything here is plain static HTML: no build step, no Node app, no server code.
+Everything here is plain static HTML: no build step and no server code.
 Each game is one self-contained `index.html` in its own folder. The only thing
 loaded from outside is the Fredoka font from Google Fonts. Without it the pages
-fall back to a system font.
+fall back to a system font. Players need nothing but a web browser.
 
 | Path | What it is |
 |---|---|
 | `index.html` | The games home page, a card for each game |
 | `ridge-kart/index.html` | Ridge Kart, a hill-climb kart game |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 ## Ridge Kart
 
@@ -21,7 +23,8 @@ garage. Music and sound effects are generated in the browser with Web Audio.
 
 Progress (coins, upgrades, best distances, sound settings) is saved in the
 player's own browser with `localStorage` under the key `ridge-kart-1`. Keep that
-key, or convert old saves, so a player's progress survives updates.
+key, or convert old saves, so a player's progress survives updates. Progress
+does not move between devices or browsers.
 
 Controls: the green Gas pedal or the right arrow key to drive, the red Brake
 pedal or the left arrow key to brake and reverse. In the air, Gas tips the kart
@@ -33,21 +36,14 @@ back and Brake tips it forward. P pauses.
 python3 -m http.server 5178 --bind 127.0.0.1
 ```
 
-Then open http://localhost:5178/ and pick Ridge Kart. The Claude desktop app
-can also start it from `.claude/launch.json`.
+Then open http://localhost:5178/ and pick Ridge Kart.
 
-## Deploy (Hostinger)
+## Publishing
 
-1. In hPanel, go to **Domains → Subdomains** and create `games` for
-   vebixautomation.com. Hostinger gives it its own folder.
-2. In that subdomain's **Advanced → Git**, connect this repository on branch
-   `main`, with the subdomain's folder as the install path. Each push to `main`
-   then goes live. You can also upload the files by hand instead.
-3. Check https://games.vebixautomation.com/ and
-   https://games.vebixautomation.com/ridge-kart/.
-
-A push to `main` is a deployment once Git deploy is connected, so push when a
-change is meant to go live.
+GitHub Pages serves the `main` branch from the repository root. A push to
+`main` goes live within a minute or two, so push when a change is meant to be
+seen. Links between pages are relative (`ridge-kart/`), so they work both under
+`/shreyas-games/` and on a custom domain.
 
 ## Adding a game
 
